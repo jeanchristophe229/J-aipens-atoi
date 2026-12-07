@@ -18,3 +18,38 @@
 @media(max-width:900px){.hero{padding-left:6vw;padding-right:6vw}.hero-art{transform:scale(.88)}.creator-grid{gap:28px}.section{padding-left:6vw;padding-right:6vw}.section-how{gap:50px}.trust-strip{gap:35px}}
 @media(max-width:700px){.site-header{height:68px;padding:0 18px}.desktop-nav{display:none}.brand{font-size:16px}.header-actions{gap:8px}.button-small{padding:9px 10px;font-size:10px}.hero{grid-template-columns:1fr;padding:65px 25px 70px;min-height:auto}.hero h1{font-size:54px}.hero-text{font-size:13px}.hero-art{height:360px;margin-top:5px;transform:scale(.88);transform-origin:top center;margin-bottom:-35px}.hero-note{right:0;bottom:25px}.hero-proof{margin-top:28px}.hero-actions{gap:17px;flex-wrap:wrap}.hero-actions .button{font-size:11px;padding:13px 14px}.trust-strip{gap:12px;justify-content:space-around;padding:18px 10px}.trust-strip>div{font-size:9px;gap:5px}.trust-icon{font-size:14px}.section{padding:70px 19px}.section-heading{margin-bottom:30px}.section-heading h2,.how-copy h2{font-size:39px}.creator-grid{grid-template-columns:1fr;gap:34px}.creator-panel{padding:23px 19px}.preview-column{position:static}.greeting-card{min-height:420px;max-width:420px}.card-title{font-size:56px}.preview-actions{flex-direction:column}.idea-grid{grid-template-columns:1fr}.idea-card{min-height:220px}.section-how{grid-template-columns:1fr;gap:35px;padding-top:70px;padding-bottom:70px}.how-copy h2{font-size:45px}.seo-section{padding-top:65px;padding-bottom:65px}.seo-content h2{font-size:31px}.final-cta{padding-top:65px}.site-footer{padding:30px 22px;justify-content:center;text-align:center;flex-direction:column;gap:10px}.site-footer small{margin-top:12px}.footer-links{gap:17px}.ad-slot-wrap{padding:0 18px 45px}.ad-slot{height:85px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Shared-wish reveal experience */
+body.wish-mode{overflow:hidden}
+.wish-reveal{position:fixed;inset:0;z-index:1000;display:none;overflow-y:auto;background:radial-gradient(ellipse at 50% 20%,#315b49 0%,#142f27 48%,#0c1d1a 100%);color:#f8f1e3;padding:26px 18px 16px;opacity:0;}
+.wish-reveal.is-visible{display:block;animation:revealFade .45s ease forwards}
+.wish-reveal:before{content:"";position:fixed;inset:14px;border:1px solid rgba(222,192,130,.25);pointer-events:none;z-index:0}
+.wish-reveal-inner{position:relative;z-index:1;min-height:100%;max-width:650px;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 0 8px}
+.wish-reveal-snow{position:absolute;top:5%;left:0;right:0;text-align:center;color:#e6d19f;opacity:.5;letter-spacing:12px;animation:snowDrift 7s ease-in-out infinite alternate}
+.reveal-eyebrow{font-size:9px;letter-spacing:3px;color:#d9bd83;font-weight:800;margin:6px 0 20px}
+.envelope-scene{position:relative;width:min(76vw,280px);height:190px;margin:0 auto 22px;perspective:900px;transition:opacity .45s,transform .6s}
+.envelope-shadow{position:absolute;left:8%;right:8%;bottom:2px;height:18px;background:#0005;filter:blur(12px);border-radius:50%}
+.envelope-back{position:absolute;inset:20px 0 0;background:#d9c79e;border-radius:9px;box-shadow:0 20px 45px #0004}
+.envelope-letter{position:absolute;left:9%;right:9%;top:20px;height:145px;background:#fff9e9;color:#6b6049;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 23px "Playfair Display",serif;box-shadow:0 4px 10px #0002;transform:translateY(0);transition:transform .9s cubic-bezier(.2,.8,.2,1) .3s}
+.envelope-letter i{font-style:normal;color:#b18c4d;margin-top:8px}
+.envelope-front{position:absolute;inset:20px 0 0;background:linear-gradient(145deg,#c9ad70,#a9854e);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);border-radius:0 0 9px 9px}
+.envelope-flap{position:absolute;left:0;right:0;top:20px;height:100px;background:#dfc991;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:rotateX(0);transition:transform .75s ease;backface-visibility:hidden;z-index:2}
+.envelope-seal{position:absolute;z-index:3;left:50%;top:87px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#8f3e3c;color:#f5dba4;box-shadow:0 3px 8px #0003;transition:opacity .25s}
+.reveal-card-wrap{width:100%;display:grid;place-items:center;max-height:0;opacity:0;overflow:hidden;transform:translateY(25px) scale(.94);transition:max-height .8s ease,opacity .6s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.reveal-card{width:min(100%,390px);min-height:420px;padding:36px 26px;box-shadow:0 24px 70px #0006;border:1px solid rgba(226,198,141,.45)}
+.reveal-card .card-content{max-width:300px}.reveal-card .card-title{font-size:55px}.reveal-card .card-content p{font-size:14px}.reveal-card .card-bottom{bottom:22px}
+.reveal-copy{margin:17px 0 15px;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.reveal-copy p{color:#d7c28f;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 8px}.reveal-copy h1{font:600 clamp(22px,5vw,31px) "Playfair Display",serif;margin:0;color:#fff8e9}
+.reveal-cta{opacity:0;pointer-events:none;transform:translateY(12px) scale(.96);transition:opacity .5s,transform .5s;box-shadow:0 8px 30px #d0aa5b33;animation:none;margin:0 auto 14px}
+.reveal-ad{width:min(100%,420px);margin:12px auto 5px;color:#a8b7aa;font-size:8px;letter-spacing:1.7px;opacity:0;transition:opacity .5s}
+.reveal-ad-inner{height:54px;margin-top:6px;border:1px solid rgba(218,201,159,.13);background:rgba(255,255,255,.035);border-radius:6px;display:grid;place-items:center;color:#829487;font-size:9px;letter-spacing:.5px}
+.reveal-close{background:none;border:0;color:#c6c9bb;font:500 10px "DM Sans",sans-serif;padding:10px 14px;cursor:pointer;opacity:0;transition:opacity .5s}
+.wish-reveal.is-opened .envelope-flap{transform:rotateX(180deg);z-index:0}.wish-reveal.is-opened .envelope-seal{opacity:0}.wish-reveal.is-opened .envelope-letter{transform:translateY(-65px)}
+.wish-reveal.is-opened .envelope-scene{opacity:0;transform:translateY(-25px) scale(.85);height:0;margin:0;overflow:hidden}
+.wish-reveal.is-opened .reveal-card-wrap{max-height:560px;opacity:1;transform:translateY(0) scale(1);overflow:visible}
+.wish-reveal.show-cta .reveal-copy,.wish-reveal.show-cta .reveal-cta,.wish-reveal.show-cta .reveal-ad,.wish-reveal.show-cta .reveal-close{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.reveal-cta span{display:inline-block;animation:ctaSpark 1.3s ease-in-out infinite}
+@keyframes revealFade{to{opacity:1}}@keyframes snowDrift{from{transform:translateY(-8px)}to{transform:translateY(15px)}}@keyframes ctaSpark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.25)}}
+@media(max-width:520px){.wish-reveal{padding:20px 16px 10px}.wish-reveal-inner{justify-content:flex-start;padding-top:10vh}.reveal-eyebrow{margin-bottom:14px}.reveal-card{min-height:390px;padding:30px 22px}.reveal-card .card-title{font-size:49px}.reveal-card .card-content p{font-size:13px}.reveal-card-wrap{max-height:none}.reveal-ad-inner{height:48px}.wish-reveal.show-cta .reveal-ad{margin-top:9px}}
+@media(prefers-reduced-motion:reduce){.wish-reveal *{animation:none!important;transition:none!important}.wish-reveal.is-visible{opacity:1}.wish-reveal.is-opened .reveal-card-wrap{opacity:1;max-height:560px;transform:none}.wish-reveal.show-cta .reveal-copy,.wish-reveal.show-cta .reveal-cta,.wish-reveal.show-cta .reveal-ad,.wish-reveal.show-cta .reveal-close{opacity:1;transform:none}}
