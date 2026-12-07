@@ -53,3 +53,8 @@ body.wish-mode{overflow:hidden}
 @keyframes revealFade{to{opacity:1}}@keyframes snowDrift{from{transform:translateY(-8px)}to{transform:translateY(15px)}}@keyframes ctaSpark{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(18deg) scale(1.25)}}
 @media(max-width:520px){.wish-reveal{padding:20px 16px 10px}.wish-reveal-inner{justify-content:flex-start;padding-top:10vh}.reveal-eyebrow{margin-bottom:14px}.reveal-card{min-height:390px;padding:30px 22px}.reveal-card .card-title{font-size:49px}.reveal-card .card-content p{font-size:13px}.reveal-card-wrap{max-height:none}.reveal-ad-inner{height:48px}.wish-reveal.show-cta .reveal-ad{margin-top:9px}}
 @media(prefers-reduced-motion:reduce){.wish-reveal *{animation:none!important;transition:none!important}.wish-reveal.is-visible{opacity:1}.wish-reveal.is-opened .reveal-card-wrap{opacity:1;max-height:560px;transform:none}.wish-reveal.show-cta .reveal-copy,.wish-reveal.show-cta .reveal-cta,.wish-reveal.show-cta .reveal-ad,.wish-reveal.show-cta .reveal-close{opacity:1;transform:none}}
+
+/* Gentle feedback when a new inspiration fills the message. */
+#message.message-refresh{animation:messageRefresh .42s ease both}
+@keyframes messageRefresh{0%{opacity:.45;transform:translateY(5px)}100%{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#message.message-refresh{animation:none}}
