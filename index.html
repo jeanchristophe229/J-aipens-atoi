@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Noël Magique — Créez et partagez vos vœux de Noël</title>
+  <meta name="description" content="Créez gratuitement une carte de Noël personnalisée et partagez un message chaleureux avec vos proches.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Noël Magique — Faites briller la magie de Noël">
+  <meta property="og:description" content="Créez gratuitement un vœu de Noël personnalisé et partagez-le avec ceux que vous aimez.">
+  <meta property="og:image" content="assets/og-cover.svg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- AdSense: after approval, replace ca-pub-XXXXXXXXXXXXXXXX with your publisher ID.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+  <!-- Analytics: optionally add your Google tag (gtag.js) here after creating a GA4 property. -->
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Noël Magique accueil"><span class="brand-mark">✳</span><span>Noël <b>Magique</b></span></a>
+    <nav class="desktop-nav" aria-label="Navigation principale">
+      <a href="#create" data-i18n="nav_create">Créer une carte</a>
+      <a href="#ideas" data-i18n="nav_ideas">Inspirations</a>
+      <a href="#how" data-i18n="nav_how">Comment ça marche</a>
+    </nav>
+    <div class="header-actions">
+      <label class="language-wrap"><span class="sr-only">Langue</span><select id="languageSelect" aria-label="Choisir la langue"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="pt">PT</option></select></label>
+      <a class="button button-small button-light" href="#create" data-i18n="nav_cta">Créer mon vœu <span>↗</span></a>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">LA MAGIE SE PARTAGE</span></div>
+        <h1 data-i18n="hero_title">Un petit mot.<br><em>Une grande magie.</em></h1>
+        <p class="hero-text" data-i18n="hero_text">Cette année, offrez plus qu’un simple message. Créez un vœu de Noël unique et faites sourire ceux qui comptent.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#create" data-i18n="hero_cta">Créer mon vœu gratuitement <span>→</span></a>
+          <a class="text-link" href="#ideas" data-i18n="hero_secondary">Voir les inspirations <span>↓</span></a>
+        </div>
+        <div class="hero-proof"><div class="avatar-stack"><span>J</span><span>M</span><span>A</span><span>+</span></div><p data-i18n="hero_proof">Un message personnel, prêt à partager en quelques instants.</p></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration festive de Noël">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-glow"></div>
+        <div class="hero-star star-a">✦</div><div class="hero-star star-b">✧</div><div class="hero-star star-c">✦</div>
+        <div class="hero-tree"><div class="tree-top">✦</div><div class="tree-layer layer-one"></div><div class="tree-layer layer-two"></div><div class="tree-layer layer-three"></div><div class="tree-trunk"></div><i class="ornament o1"></i><i class="ornament o2"></i><i class="ornament o3"></i><i class="ornament o4"></i></div>
+        <div class="gift gift-one"><span></span></div><div class="gift gift-two"><span></span></div>
+        <div class="hero-note"><span class="note-spark">✦</span><small data-i18n="hero_note_label">UN VOEU POUR TOI</small><strong data-i18n="hero_note_text">Que la joie<br>t’accompagne.</strong><span class="note-line"></span></div>
+      </div>
+      <div class="hero-bottom"><span>✧</span><span data-i18n="hero_bottom">FAITES CIRCULER LA JOIE</span><span>✧</span></div>
+    </section>
+
+    <section class="trust-strip">
+      <div><span class="trust-icon">♡</span><span data-i18n="trust_1">100 % gratuit</span></div><div><span class="trust-icon">✦</span><span data-i18n="trust_2">Personnalisé en quelques clics</span></div><div><span class="trust-icon">↗</span><span data-i18n="trust_3">Facile à partager</span></div>
+    </section>
+
+    <section class="section creator-section" id="create">
+      <div class="section-heading">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="create_eyebrow">À VOUS DE JOUER</span></div>
+        <h2 data-i18n="create_title">Créez votre <em>message magique.</em></h2>
+        <p data-i18n="create_subtitle">Quelques détails, un peu d’amour, et votre carte est prête.</p>
+      </div>
+      <div class="creator-grid">
+        <form id="cardForm" class="creator-panel">
+          <div class="form-section">
+            <div class="form-label"><span class="step-number">01</span><div><strong data-i18n="form_recipient">À qui souhaitez-vous écrire ?</strong><small data-i18n="form_recipient_help">Un prénom suffit pour rendre le message unique.</small></div></div>
+            <label class="field-label" for="recipient" data-i18n="recipient_label">Prénom du destinataire</label>
+            <input id="recipient" name="recipient" maxlength="36" placeholder="Ex. : Marie" autocomplete="off">
+            <label class="field-label" for="sender" data-i18n="sender_label">Votre prénom (facultatif)</label>
+            <input id="sender" name="sender" maxlength="36" placeholder="Ex. : Jean">
+          </div>
+          <div class="form-section">
+            <div class="form-label"><span class="step-number">02</span><div><strong data-i18n="form_style">Choisissez votre ambiance</strong><small data-i18n="form_style_help">Sélectionnez le style qui vous ressemble.</small></div></div>
+            <div class="theme-picker" role="group" aria-label="Thème de carte">
+              <button type="button" class="theme-choice active" data-theme="evergreen"><span class="theme-swatch swatch-green"></span><span data-i18n="theme_green">Forêt enchantée</span></button>
+              <button type="button" class="theme-choice" data-theme="noel"><span class="theme-swatch swatch-red"></span><span data-i18n="theme_red">Rouge & or</span></button>
+              <button type="button" class="theme-choice" data-theme="midnight"><span class="theme-swatch swatch-blue"></span><span data-i18n="theme_blue">Nuit étoilée</span></button>
+              <button type="button" class="theme-choice" data-theme="ivory"><span class="theme-swatch swatch-ivory"></span><span data-i18n="theme_cream">Ivoire doux</span></button>
+            </div>
+          </div>
+          <div class="form-section">
+            <div class="form-label"><span class="step-number">03</span><div><strong data-i18n="form_message">Choisissez votre message</strong><small data-i18n="form_message_help">Vous pouvez aussi écrire votre propre texte.</small></div></div>
+            <label class="field-label" for="messagePreset" data-i18n="message_label">Inspiration</label>
+            <select id="messagePreset">
+              <option value="joy">Joie & bonheur</option><option value="love">Amour & tendresse</option><option value="peace">Paix & sérénité</option><option value="family">Famille & partage</option><option value="custom">Mon propre message</option>
+            </select>
+            <label class="field-label" for="message" data-i18n="custom_message_label">Votre message</label>
+            <textarea id="message" rows="4" maxlength="240"></textarea>
+            <div class="char-count"><span id="charCount">0</span>/240</div>
+          </div>
+          <div class="form-footer"><button class="button button-primary button-full" type="submit" data-i18n="preview_button">Prévisualiser ma carte <span>→</span></button><p data-i18n="privacy_note">Aucune inscription. Votre carte est créée directement dans votre navigateur.</p></div>
+        </form>
+        <div class="preview-column">
+          <div class="preview-topline"><span data-i18n="live_preview">APERÇU EN DIRECT</span><span class="live-dot"></span></div>
+          <div class="greeting-card theme-evergreen" id="greetingCard">
+            <div class="card-grain"></div><div class="card-stars">✦　　✧　　 ✦</div><div class="card-wreath">✳</div>
+            <div class="card-content"><span class="card-kicker" data-i18n="card_kicker">EN CETTE BELLE SAISON</span><div class="card-title" data-i18n="card_title">Joyeux<br><em>Noël</em></div><div class="card-divider"><span>✦</span></div><p id="previewMessage">Que la joie, la paix et l’amour illuminent tes fêtes et accompagnent chacun de tes pas.</p><div class="card-recipient" id="previewRecipient">Pour toi, avec affection</div><div class="card-signature" id="previewSender">Avec toute mon affection</div></div>
+            <div class="card-bottom">✧　MERRY & BRIGHT　✧</div>
+          </div>
+          <div class="preview-actions"><button type="button" class="button button-dark" id="downloadBtn"><span>↓</span> <span data-i18n="download_button">Télécharger la carte</span></button><button type="button" class="button button-outline" id="shareBtn"><span>↗</span> <span data-i18n="share_button">Partager mon vœu</span></button></div>
+          <p class="preview-hint" data-i18n="preview_hint">Votre carte s’adapte automatiquement à votre message.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ad-slot-wrap" aria-label="Espace publicitaire"><div class="ad-slot"><span data-i18n="ad_label">ESPACE PUBLICITAIRE</span><small>Publicité</small></div></div>
+
+    <section class="section inspiration-section" id="ideas">
+      <div class="section-heading centered">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="ideas_eyebrow">LES MOTS QUI RAPPROCHENT</span></div>
+        <h2 data-i18n="ideas_title">Un vœu pour <em>chaque lien.</em></h2>
+        <p data-i18n="ideas_subtitle">Trouvez les mots justes pour les personnes qui rendent votre vie plus belle.</p>
+      </div>
+      <div class="idea-grid">
+        <article class="idea-card idea-family"><div class="idea-icon">⌂</div><span class="idea-tag" data-i18n="idea_family_tag">LES LIENS DU CŒUR</span><h3 data-i18n="idea_family_title">Pour la famille</h3><p data-i18n="idea_family_text">Des mots doux pour dire merci, je t’aime et je pense à toi.</p><a href="#create" data-preset="family" class="idea-link" data-i18n="idea_cta">Créer ce message ↗</a></article>
+        <article class="idea-card idea-love"><div class="idea-icon">♡</div><span class="idea-tag" data-i18n="idea_love_tag">UN PEU PLUS DE TENDRESSE</span><h3 data-i18n="idea_love_title">Pour son amour</h3><p data-i18n="idea_love_text">Une attention romantique pour illuminer sa journée.</p><a href="#create" data-preset="love" class="idea-link" data-i18n="idea_cta">Créer ce message ↗</a></article>
+        <article class="idea-card idea-friends"><div class="idea-icon">✦</div><span class="idea-tag" data-i18n="idea_friends_tag">LES BELLES RENCONTRES</span><h3 data-i18n="idea_friends_title">Pour les amis</h3><p data-i18n="idea_friends_text">Un message sincère pour célébrer les bons moments.</p><a href="#create" data-preset="joy" class="idea-link" data-i18n="idea_cta">Créer ce message ↗</a></article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="section section-how">
+        <div class="how-copy"><div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="how_eyebrow">RIEN DE PLUS SIMPLE</span></div><h2 data-i18n="how_title">Trois étapes.<br><em>Un joli souvenir.</em></h2><p data-i18n="how_text">Pas besoin de compte, ni de compétence particulière. La magie tient en quelques clics.</p></div>
+        <div class="steps">
+          <div class="step"><span>01</span><div><strong data-i18n="step1_title">Personnalisez</strong><p data-i18n="step1_text">Ajoutez un prénom et choisissez un message qui vient du cœur.</p></div><i>✎</i></div>
+          <div class="step"><span>02</span><div><strong data-i18n="step2_title">Découvrez</strong><p data-i18n="step2_text">Prévisualisez votre carte et téléchargez-la en un instant.</p></div><i>✧</i></div>
+          <div class="step"><span>03</span><div><strong data-i18n="step3_title">Partagez</strong><p data-i18n="step3_text">Envoyez votre création à vos proches et faites circuler la joie.</p></div><i>↗</i></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="seo-section section">
+      <div class="seo-content"><div class="eyebrow"><span class="eyebrow-dot"></span>NOËL, PARTOUT DANS LE MONDE</div><h2 data-i18n="seo_title">Les plus beaux vœux sont ceux que l’on partage.</h2><p data-i18n="seo_p1">Noël est une occasion de se rapprocher, de remercier les personnes qui comptent et de transmettre un peu de joie. Que vous soyez près de vos proches ou à des milliers de kilomètres, un message attentionné peut rendre cette journée plus lumineuse.</p><p data-i18n="seo_p2">Avec Noël Magique, créez gratuitement une carte de Noël personnalisée en quelques instants. Choisissez une ambiance, ajoutez le prénom de la personne à qui vous pensez, écrivez quelques mots sincères et partagez votre création. Une attention simple, accessible depuis un téléphone, une tablette ou un ordinateur.</p><p data-i18n="seo_p3">Vous cherchez un message de Joyeux Noël pour votre famille, votre partenaire, vos amis ou vos collègues ? Laissez parler votre cœur : les mots les plus simples sont souvent les plus précieux.</p></div>
+    </section>
+
+    <section class="final-cta"><div class="cta-spark">✧</div><p data-i18n="final_eyebrow">LA MAGIE N’ATTEND PAS</p><h2 data-i18n="final_title">Faites plaisir.<br><em>Faites circuler la magie.</em></h2><a class="button button-primary" href="#create" data-i18n="final_button">Créer un vœu gratuitement →</a><div class="cta-snow">✳　✧　❄　✦　✳</div></section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">✳</span><span>Noël <b>Magique</b></span></a>
+    <p data-i18n="footer_line">Un peu de magie, beaucoup de partage.</p>
+    <div class="footer-links"><a href="privacy.html" data-i18n="privacy_link">Confidentialité</a><a href="about.html" data-i18n="about_link">À propos</a><a href="contact.html" data-i18n="contact_link">Contact</a></div>
+    <small>© <span id="year"></span> Noël Magique. <span data-i18n="rights">Tous droits réservés.</span></small>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
